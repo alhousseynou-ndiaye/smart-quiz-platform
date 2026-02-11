@@ -1,0 +1,88 @@
+enum QuestionTypeCode {
+  MCQ,
+  TRUE_FALSE,
+  SHORT_ANSWER
+}
+
+enum ReminderKind {
+  WEEK_1,
+  WEEK_3,
+  MONTH_3
+}
+
+enum ReminderStatus {
+  PENDING,
+  DONE,
+  SKIPPED
+}
+
+entity Subject {
+  name String required unique minlength(2) maxlength(80)
+  description TextBlob
+}
+
+entity QuestionType {
+  code QuestionTypeCode required unique
+  label String required unique minlength(2) maxlength(50)
+}
+
+entity Question {
+  prompt TextBlob required
+  difficulty Integer required min(1) max(5)
+  explanation TextBlob
+  active Boolean required
+
+  choiceA String maxlength(500)
+  choiceB String maxlength(500)
+  choiceC String maxlength(500)
+  choiceD String maxlength(500)
+  correctChoice String pattern(/^[ABCD]$/)
+
+  correctText TextBlob
+}
+
+entity Answer {
+  answeredAt Instant required
+  isCorrect Boolean required
+  timeSpentMs Long min(0)
+
+  selfReportedRecall Integer required min(0) max(2)
+  difficultyAtAnswer Integer required min(1) max(5)
+
+  selectedChoice String pattern(/^[ABCD]$/)
+  freeTextAnswer TextBlob
+}
+
+entity ReviewReminder {
+  dueAt Instant required
+  status ReminderStatus required
+  kind ReminderKind required
+  createdAt Instant required
+  doneAt Instant
+}
+
+entity UserStats {
+  currentDifficulty Integer required min(1) max(5)
+  totalAnswered Integer required min(0)
+  totalCorrect Integer required min(0)
+  streakDays Integer required min(0)
+  lastActiveAt Instant
+}
+
+relationship ManyToOne {
+  Question{subject(name)} to Subject
+  Question{type(label)} to QuestionType
+
+  Answer{user(login)} to User with builtInEntity
+  Answer{question(prompt)} to Question
+
+  ReviewReminder{user(login)} to User with builtInEntity
+  ReviewReminder{question(prompt)} to Question
+
+  UserStats{user(login)} to User with builtInEntity
+  UserStats{subject(name)} to Subject
+}
+
+service all with serviceClass
+dto all with mapstruct
+paginate Question, Answer, ReviewReminder with pagination

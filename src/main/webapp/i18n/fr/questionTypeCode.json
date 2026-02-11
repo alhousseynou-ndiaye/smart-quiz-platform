@@ -1,0 +1,10 @@
+{
+  "smartQuizPlatformApp": {
+    "QuestionTypeCode": {
+      "null": "",
+      "MCQ": "MCQ",
+      "TRUE_FALSE": "TRUE_FALSE",
+      "SHORT_ANSWER": "SHORT_ANSWER"
+    }
+  }
+}

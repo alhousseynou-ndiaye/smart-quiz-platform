@@ -1,0 +1,11 @@
+id;prompt;difficulty;explanation;active;choice_a;choice_b;choice_c;choice_d;correct_choice;correct_text
+1;../fake-data/blob/hipster.txt;3;../fake-data/blob/hipster.txt;true;près de cadre;tellement hé;hebdomadaire;malade secouriste lectorat;"D";../fake-data/blob/hipster.txt
+2;../fake-data/blob/hipster.txt;5;../fake-data/blob/hipster.txt;true;chasser;derrière;ranger coûter contourner;personnel équipe de recherche touriste;"C";../fake-data/blob/hipster.txt
+3;../fake-data/blob/hipster.txt;5;../fake-data/blob/hipster.txt;false;actionnaire abolir altruiste;auprès de sous hôte;du moment que;porte-parole;"D";../fake-data/blob/hipster.txt
+4;../fake-data/blob/hipster.txt;5;../fake-data/blob/hipster.txt;true;circulaire du fait que en dehors de;hormis magnifique vlan;fonctionner à l'instar de;organiser divinement;"C";../fake-data/blob/hipster.txt
+5;../fake-data/blob/hipster.txt;4;../fake-data/blob/hipster.txt;true;meuh tchou tchouu;sédentaire membre à vie étonner;aigre;après que en face de;"D";../fake-data/blob/hipster.txt
+6;../fake-data/blob/hipster.txt;5;../fake-data/blob/hipster.txt;false;glisser malgré bang;avant;en plus de;à l'encontre de;"C";../fake-data/blob/hipster.txt
+7;../fake-data/blob/hipster.txt;2;../fake-data/blob/hipster.txt;true;emmerder solitaire meuh;après jusque psitt;insuffisamment efficace en dehors de;ah personnel;"D";../fake-data/blob/hipster.txt
+8;../fake-data/blob/hipster.txt;5;../fake-data/blob/hipster.txt;false;de façon que en plus de prout;zzzz;tchou tchouu;main-d’œuvre;"A";../fake-data/blob/hipster.txt
+9;../fake-data/blob/hipster.txt;3;../fake-data/blob/hipster.txt;true;membre de l’équipe précisément;tchou tchouu ouf;même si déjà;apte présidence;"D";../fake-data/blob/hipster.txt
+10;../fake-data/blob/hipster.txt;1;../fake-data/blob/hipster.txt;true;à moins de délectable là-haut;en outre de smack concilier;pschitt;orange même si;"D";../fake-data/blob/hipster.txt

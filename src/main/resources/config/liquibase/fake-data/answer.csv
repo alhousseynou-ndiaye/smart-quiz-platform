@@ -1,0 +1,11 @@
+id;answered_at;is_correct;time_spent_ms;self_reported_recall;difficulty_at_answer;selected_choice;free_text_answer
+1;2026-02-11T00:20:20;false;25899;0;5;"B";../fake-data/blob/hipster.txt
+2;2026-02-11T00:50:26;true;18421;1;4;"B";../fake-data/blob/hipster.txt
+3;2026-02-11T06:42:29;false;6276;1;4;"B";../fake-data/blob/hipster.txt
+4;2026-02-11T08:42:12;true;1550;1;1;"C";../fake-data/blob/hipster.txt
+5;2026-02-11T15:03:11;true;4969;1;2;"B";../fake-data/blob/hipster.txt
+6;2026-02-11T14:53:43;false;8377;0;5;"C";../fake-data/blob/hipster.txt
+7;2026-02-11T09:02:48;true;898;1;5;"A";../fake-data/blob/hipster.txt
+8;2026-02-11T18:40:17;false;25158;0;5;"C";../fake-data/blob/hipster.txt
+9;2026-02-11T08:48:52;false;16911;2;3;"B";../fake-data/blob/hipster.txt
+10;2026-02-11T03:56:02;true;662;2;2;"A";../fake-data/blob/hipster.txt

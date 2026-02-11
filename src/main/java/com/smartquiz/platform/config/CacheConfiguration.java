@@ -50,6 +50,12 @@ public class CacheConfiguration {
             createCache(cm, com.smartquiz.platform.domain.User.class.getName());
             createCache(cm, com.smartquiz.platform.domain.Authority.class.getName());
             createCache(cm, com.smartquiz.platform.domain.User.class.getName() + ".authorities");
+            createCache(cm, com.smartquiz.platform.domain.Subject.class.getName());
+            createCache(cm, com.smartquiz.platform.domain.QuestionType.class.getName());
+            createCache(cm, com.smartquiz.platform.domain.Question.class.getName());
+            createCache(cm, com.smartquiz.platform.domain.Answer.class.getName());
+            createCache(cm, com.smartquiz.platform.domain.ReviewReminder.class.getName());
+            createCache(cm, com.smartquiz.platform.domain.UserStats.class.getName());
             // jhipster-needle-ehcache-add-entry
         };
     }
