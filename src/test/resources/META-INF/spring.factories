@@ -1,0 +1,2 @@
+org.springframework.test.context.ContextCustomizerFactory = com.smartquiz.\
+    platform.config.SqlTestContainersSpringContextCustomizerFactory
