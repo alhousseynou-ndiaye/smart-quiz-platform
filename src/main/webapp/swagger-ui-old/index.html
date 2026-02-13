@@ -26,12 +26,17 @@
       };
 
       const getBearerToken = () => {
-        var authToken = localStorage.getItem('jhi-authenticationToken') || sessionStorage.getItem('jhi-authenticationToken');
-        if (authToken) {
+        let authToken = localStorage.getItem('jhi-authenticationToken') || sessionStorage.getItem('jhi-authenticationToken');
+
+        if (!authToken) return null;
+
+        // In some setups token is stored as JSON string: "\"eyJ...\""
+        // In others it's stored raw: "eyJ..."
+        try {
           authToken = JSON.parse(authToken);
-          return `Bearer ${authToken}`;
-        }
-        return null;
+        } catch (e) {}
+
+        return `Bearer ${authToken}`;
       };
 
       function createAxiosConfig(serverBaseUri) {
@@ -46,15 +51,23 @@
         let urls;
 
         if (!urls || urls.length === 0) {
-          const response = await axios.get('/management/jhiopenapigroups', axiosConfig);
-          if (Array.isArray(response.data)) {
-            urls = response.data.map(({ group, description }) => ({ name: description, url: `${serverBaseUri}${baseUrl}/${group}` }));
-          } else {
+          try {
+            const response = await axios.get('/management/jhiopenapigroups', axiosConfig);
+
+            if (Array.isArray(response.data)) {
+              urls = response.data.map(({ group, description }) => ({
+                name: description,
+                url: `${serverBaseUri}${baseUrl}/${group}`,
+              }));
+            } else {
+              urls = [{ name: 'default', url: `${serverBaseUri}${baseUrl}` }];
+            }
+          } catch (e) {
             urls = [{ name: 'default', url: `${serverBaseUri}${baseUrl}` }];
           }
         }
-        console.log(`Swagger urls`, urls);
 
+        console.log(`Swagger urls`, urls);
         return urls;
       }
 
@@ -62,7 +75,6 @@
         if (!urls) return urls;
 
         urls.sort((a, b) => compareUrls(a.name.toLowerCase(), b.name.toLowerCase()));
-
         return urls;
       }
 
@@ -75,7 +87,6 @@
       }
 
       function initializeSwaggerUI(urls, baseUrl) {
-        // Build a system
         var ui = SwaggerUIBundle({
           urls: urls,
           url: baseUrl,
@@ -88,8 +99,12 @@
           plugins: [SwaggerUIBundle.plugins.DownloadUrl, AlwaysEnableTryItOutPlugin],
           tryItOutEnabled: true,
           requestInterceptor: function (req) {
-            req.headers['Authorization'] = getBearerToken();
-            // Remove the sample Swagger UI request body if present
+            const bearer = getBearerToken();
+            if (bearer) {
+              req.headers['Authorization'] = bearer;
+            }
+
+            // Remove sample GET body if present
             if (req.method === 'GET' && req.body === '{"additionalProp1":"string","additionalProp2":"string","additionalProp3":"string"}') {
               req.body = undefined;
             }
@@ -104,6 +119,7 @@
         const baseUrl = 'v3/api-docs';
         const serverBaseUri = document.baseURI.replace('swagger-ui/', '');
         const axiosConfig = createAxiosConfig(serverBaseUri);
+
         const urls = await fetchUrls(serverBaseUri, axiosConfig, baseUrl);
         const sortedUrls = sortUrls(urls);
 

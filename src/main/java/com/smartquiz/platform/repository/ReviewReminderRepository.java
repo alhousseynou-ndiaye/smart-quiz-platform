@@ -48,5 +48,11 @@ public interface ReviewReminderRepository extends JpaRepository<ReviewReminder, 
     )
     Optional<ReviewReminder> findOneWithToOneRelationships(@Param("id") Long id);
 
-    Optional<ReviewReminder> findFirstByUserIdAndStatusAndDueAtBefore(Long userId, ReminderStatus status, Instant now);
+    Optional<ReviewReminder> findFirstByUserIdAndStatusAndDueAtLessThanEqualOrderByDueAtAsc(
+        Long userId,
+        ReminderStatus status,
+        Instant now
+    );
+
+    List<ReviewReminder> findAllByUserIdAndQuestionIdAndStatus(Long userId, Long questionId, ReminderStatus status);
 }

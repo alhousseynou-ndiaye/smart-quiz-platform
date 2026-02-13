@@ -39,5 +39,7 @@ public interface QuestionRepository extends JpaRepository<Question, Long> {
     @Query("select question from Question question left join fetch question.subject left join fetch question.type where question.id =:id")
     Optional<Question> findOneWithToOneRelationships(@Param("id") Long id);
 
+    Optional<Question> findByIdAndActiveTrue(Long id);
+
     Optional<Question> findFirstBySubjectIdAndDifficultyAndActiveTrue(Long subjectId, Integer difficulty);
 }
